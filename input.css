@@ -1,0 +1,192 @@
+@import "tailwindcss";
+@import url("https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+
+@theme {
+  /* Custom colors */
+  --color-accent: #2563eb;
+  --color-accent-light: #60a5fa;
+  --color-brand-dark: #0f172a;
+  --color-brand-mid: #334155;
+  --color-brand-light: #f8fafc;
+
+  /* Custom fonts */
+  --font-display: "Syne", sans-serif;
+  --font-body: "DM Sans", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: #f8fafc;
+}
+
+/* Right panel gradient — mirrors the reference screenshot */
+.right-panel {
+  background: linear-gradient(145deg, #4f8ef7 0%, #2563eb 55%, #1d4ed8 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle dot-grid texture on the right panel */
+.right-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.18) 1px,
+    transparent 1px
+  );
+  background-size: 28px 28px;
+  pointer-events: none;
+}
+
+/* Decorative blurred orbs */
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  pointer-events: none;
+}
+
+/* Countdown box */
+.countdown-box {
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 10px;
+  backdrop-filter: blur(6px);
+  transition: background 0.2s;
+}
+.countdown-box:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+/* Social icon circle */
+.social-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+  cursor: pointer;
+}
+.social-btn:hover {
+  background: rgba(255, 255, 255, 0.25);
+  border-color: rgba(255, 255, 255, 0.7);
+}
+
+/* Subscribe button */
+.subscribe-btn {
+  background: #0f172a;
+  color: #f8fafc;
+  font-family: "Syne", sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition:
+    background 0.2s,
+    transform 0.15s;
+}
+.subscribe-btn:hover {
+  background: #1e293b;
+  transform: translateY(-1px);
+}
+
+/* CTA left button */
+.cta-btn {
+  background: #2563eb;
+  color: #f8fafc;
+  font-family: "Syne", sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  transition:
+    background 0.2s,
+    transform 0.15s;
+}
+.cta-btn:hover {
+  background: #1d4ed8;
+  transform: translateY(-1px);
+}
+
+/* Input */
+.email-input {
+  border: 1.5px solid #cbd5e1;
+  border-radius: 6px;
+  outline: none;
+  font-family: "DM Sans", sans-serif;
+  transition: border-color 0.2s;
+}
+.email-input:focus {
+  border-color: #2563eb;
+}
+
+/* Fade-up animation */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.fade-up {
+  animation: fadeUp 0.7s ease both;
+}
+.delay-1 {
+  animation-delay: 0.1s;
+}
+.delay-2 {
+  animation-delay: 0.22s;
+}
+.delay-3 {
+  animation-delay: 0.36s;
+}
+.delay-4 {
+  animation-delay: 0.5s;
+}
+.delay-5 {
+  animation-delay: 0.62s;
+}
+
+/* Panel slide-in */
+@keyframes slideLeft {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+.slide-in {
+  animation: slideLeft 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: 0.15s;
+}
+
+/* Pulsing ring on globe placeholder */
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.35);
+  }
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 18px rgba(255, 255, 255, 0);
+  }
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
+  }
+}
+.globe-ring {
+  animation: pulse-ring 2.8s ease-in-out infinite;
+}
